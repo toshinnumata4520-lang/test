@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>挙手アンケート</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#18242c;color:#f4f6f5;font-family:"Meiryo","Hiragino Sans","Yu Gothic",sans-serif}
+#app{height:100%;display:flex;flex-direction:column;padding:5vh 6vw;gap:4vh}
+h1{font-size:4.2vh;font-weight:700}
+#sub{display:flex;gap:2vw;align-items:center;font-size:2.6vh;color:#bfd8d5}
+#sub b{background:#1f8a7a;color:#fff;padding:.6vh 1.4vw;border-radius:999px}
+#rows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.r{display:grid;grid-template-columns:7vh 26vw 1fr 10vw;align-items:center;gap:2vw}
+.n{width:7vh;height:7vh;border-radius:50%;background:#1f8a7a;display:flex;align-items:center;justify-content:center;font-size:3.6vh;font-weight:700}
+.l{font-size:3.4vh;font-weight:700}
+.bar{height:6vh;background:#26343d;border-radius:1vh;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#7fe0cf;border-radius:1vh;transition:width .35s ease-out}
+.r.now .bar i{background:#e2b93b}
+.c{font-size:5vh;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.r.now .c{color:#e2b93b}
+#foot{font-size:2vh;color:#6f8890}
+</style></head><body><div id="app">
+<h1 id="q"></h1>
+<div id="sub"><b id="badge" style="visibility:hidden">AIがカメラで数えています</b><span id="msg"></span><span id="ppl" style="visibility:hidden"></span></div>
+<div id="rows"></div>
+<div id="foot" style="visibility:hidden">映像は保存していません</div>
+</div>
+<script>
+const q=new URLSearchParams(location.search).get('q')||'1';
+let Q,counts=[0,0,0,0],cur=null,last=null;
+fetch('/questions.json').then(r=>r.json()).then(j=>{Q=j[q];document.getElementById('q').textContent=Q.title;
+  document.getElementById('rows').innerHTML=Q.options.map((o,i)=>`<div class="r" id="r${i}"><div class="n">${i+1}</div><div class="l">${o}</div><div class="bar"><i id="b${i}"></i></div><div class="c" id="c${i}">–</div></div>`).join('');});
+function save(){fetch(`/save?q=${q}&c=${counts.join(',')}`)}
+function draw(){const mx=Math.max(5,...counts);counts.forEach((c,i)=>{document.getElementById('b'+i).style.width=(c/mx*100)+'%';document.getElementById('c'+i).textContent=c+'人';document.getElementById('r'+i).classList.toggle('now',cur===i)})}
+document.addEventListener('keydown',e=>{
+  if(/^[1-4]$/.test(e.key)){cur=Number(e.key)-1;fetch('/start/'+e.key);document.getElementById('msg').textContent=`${e.key}番の人、手を挙げてください`}
+  if(e.key==='ArrowUp'&&last!=null){counts[last]++;draw();save()}
+  if(e.key==='ArrowDown'&&last!=null&&counts[last]>0){counts[last]--;draw();save()}
+  if(e.key==='r'||e.key==='R'){counts=[0,0,0,0];cur=null;last=null;draw();['badge','ppl','foot'].forEach(id=>document.getElementById(id).style.visibility='hidden')}
+});
+setInterval(async()=>{if(!Q)return;const s=await (await fetch('/state')).json();
+  document.getElementById('ppl').textContent=s.people?`写っている人：${s.people}人`:'';
+  if(s.counting&&s.left>0&&cur!==s.counting-1){cur=s.counting-1;document.getElementById('msg').textContent=`${s.counting}番の人、手を挙げてください`}
+  if(cur!=null){if(s.result!=null){counts[cur]=s.result;last=cur;cur=null;['badge','ppl','foot'].forEach(id=>document.getElementById(id).style.visibility='visible');document.getElementById('msg').textContent='数え終わりました';save()}else{counts[cur]=s.live}draw()}},150);
+</script></body></html>

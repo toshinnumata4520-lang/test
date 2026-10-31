@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>グリフィー</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#18242c;overflow:hidden;font-family:"Meiryo","Hiragino Sans","Yu Gothic",sans-serif;color:#f4f6f5}
+#wrap{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:10px}
+#bub{position:absolute;left:12px;right:12px;top:12px;background:#fff;color:#18242c;border-radius:16px;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.5;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+#bub.on{opacity:1;transform:none}
+#bub::after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
+#bub small{display:block;font-size:13px;color:#5d6b75;font-weight:400}
+#me{position:relative;width:200px;height:230px}
+#ring{position:absolute;left:50%;top:44%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;border:4px solid #7fe0cf;opacity:0}
+.listen #ring{animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+#body{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.listen #head{transform:rotate(-6deg)}
+#head{transition:transform .3s;transform-origin:100px 120px}
+#eyes{animation:blink 4.6s infinite;transform-origin:100px 92px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#mOpen{opacity:0}
+.talk #mOpen{animation:talk .22s steps(2) infinite}
+@keyframes talk{0%{opacity:1}100%{opacity:0}}
+#name{font-size:15px;font-weight:700;color:#7fe0cf;letter-spacing:.1em;margin-top:2px}
+#st{font-size:12px;color:#8fa5a8;height:16px}
+</style></head><body><div id="wrap">
+<div id="bub"><span id="btxt"></span><small id="bsub"></small></div>
+<div id="me"><div id="ring"></div>
+<svg viewBox="0 0 200 230" width="200" height="230"><g id="body">
+ <path d="M30 230 Q30 150 100 146 Q170 150 170 230Z" fill="#1f8a7a"/>
+ <path d="M84 148 L100 172 L116 148Z" fill="#fff"/>
+ <rect x="56" y="186" width="58" height="18" rx="5" fill="#fff"/><text x="85" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#1f8a7a">グリフィー</text>
+ <rect x="91" y="124" width="18" height="26" fill="#f2c9a5"/>
+ <g id="head">
+  <circle cx="57" cy="96" r="9" fill="#f2c9a5"/><circle cx="143" cy="96" r="9" fill="#f2c9a5"/>
+  <circle cx="100" cy="92" r="42" fill="#f2c9a5"/>
+  <path d="M58 92 Q54 44 100 42 Q148 44 142 92 Q138 66 116 62 Q92 76 64 76Z" fill="#2b2420"/>
+  <path d="M52 96 Q52 40 100 38 Q148 40 148 96" fill="none" stroke="#39474f" stroke-width="7" stroke-linecap="round"/>
+  <rect x="40" y="84" width="16" height="26" rx="7" fill="#39474f"/><rect x="144" y="84" width="16" height="26" rx="7" fill="#39474f"/>
+  <path d="M48 108 Q52 130 78 128" fill="none" stroke="#39474f" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="128" r="5" fill="#7fe0cf"/>
+  <g id="eyes"><circle cx="84" cy="94" r="5" fill="#2a2a2a"/><circle cx="116" cy="94" r="5" fill="#2a2a2a"/></g>
+  <circle cx="74" cy="108" r="6" fill="#f3a9a0" opacity=".5"/><circle cx="126" cy="108" r="6" fill="#f3a9a0" opacity=".5"/>
+  <path d="M88 112 Q100 122 112 112" fill="none" stroke="#7a3b32" stroke-width="4" stroke-linecap="round"/>
+  <ellipse id="mOpen" cx="100" cy="115" rx="8" ry="6" fill="#7a3b32"/>
+ </g>
+</g></svg></div>
+<div id="name">グリフィー</div><div id="st">待機中</div>
+</div>
+<script>
+// 呼びかけとして扱う言い方（聞き取りの揺れも含める）
+const WAKE=['グリフィー','ぐりふぃー','グリフィ','グリッフィー','グリーフィー','クリフィー','グリヒー','グリフイー','Griffy','griffy'];
+const $=id=>document.getElementById(id);
+let hideTimer=null,lastMsg=0;
+function setMode(m){document.body.className=m||'';}
+function say(text,sub='',ms=5000){$('btxt').textContent=text;$('bsub').textContent=sub;$('bub').classList.add('on');setMode('talk');
+  clearTimeout(hideTimer);hideTimer=setTimeout(()=>{$('bub').classList.remove('on');setMode('');$('st').textContent='待機中'},ms);setTimeout(()=>{if(document.body.className==='talk')setMode('')},1800);}
+async function handle(text){
+  const t=text.replace(/\s/g,'');
+  const w=WAKE.find(x=>t.includes(x));if(!w)return false;
+  const cmd=t.slice(t.indexOf(w)+w.length).replace(/^[、,。]/,'');
+  setMode('listen');$('st').textContent='聞き取りました';
+  if(!cmd){say('はい、どうしましたか？');return true}
+  if(/スライド|パワーポイント|発表/.test(cmd)&&/戻|もど|開|ひら|出/.test(cmd)){
+    say('スライドに戻します');fetch('/switch?to=slides');return true}
+  if(/アンケート|集計|しゅうけい/.test(cmd)&&!/印刷|いんさつ|プリント/.test(cmd)){
+    say('アンケートの集計画面を開きます');fetch('/switch?to=vote');return true}
+  if(/印刷|いんさつ|プリント/.test(cmd)&&/アンケート|結果|けっか|グラフ/.test(cmd)){
+    say('アンケート結果を印刷します','少しお待ちください');
+    try{const r=await (await fetch('/print')).json();say(r.ok?'印刷しました':'印刷できませんでした',r.ok?r.printer||'':r.error||'',6000)}catch(e){say('印刷できませんでした','集計プログラムが動いているか確かめてください',6000)}
+    return true}
+  say('司令塔に伝えます','「'+cmd+'」');
+  try{const r=await (await fetch('/forward?text='+encodeURIComponent(cmd))).json();if(!r.ok)say('司令塔に届きませんでした',r.error||'',6000)}catch(e){say('司令塔に届きませんでした','',6000)}
+  return true;
+}
+// 「〇番の人、手を挙げてください」と聞こえたら、呼びかけなしでその番号を数え始める
+const NUM={'1':1,'2':2,'3':3,'4':4,'１':1,'２':2,'３':3,'４':4,'一':1,'二':2,'三':3,'四':4};
+let lastCount={n:0,at:0};
+function checkCount(text){
+  const t=text.replace(/\s/g,'');
+  const m=t.match(/([1-4１-４一二三四])番.*(手を?挙げ|手を?あげ|てをあげ)/);
+  if(!m)return false;
+  const n=NUM[m[1]];const now=Date.now();
+  if(n===lastCount.n&&now-lastCount.at<6000)return true; // 同じ番号を何度も始めない
+  lastCount={n,at:now};
+  fetch('/start/'+n);setMode('listen');$('st').textContent=n+'番を数えています';
+  return true;
+}
+window.handleSpeech=t=>{checkCount(t);return handle(t)}; // 試験用：声の代わりに文字で試せる
+// 司令塔からの返事を表示する
+setInterval(async()=>{try{const s=await (await fetch('/grippy/state')).json();if(s.id&&s.id!==lastMsg){lastMsg=s.id;say(s.text,'',7000)}}catch(e){}},700);
+// 声の聞き取り
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const rec=new SR();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];const tx=r[0].transcript;
+    checkCount(tx);
+    if(WAKE.some(w=>tx.replace(/\s/g,'').includes(w))){if(r.isFinal)handle(tx);else{setMode('listen');$('st').textContent='聞いています…'}}}};
+  rec.onend=()=>{try{rec.start()}catch(e){}};rec.onerror=e=>{$('st').textContent=e.error==='not-allowed'?'マイクを許可してください':'待機中'};
+  try{rec.start()}catch(e){}
+}else{$('st').textContent='このブラウザは声の聞き取りに対応していません'}
+</script></body></html>

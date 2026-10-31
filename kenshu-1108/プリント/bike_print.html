@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>自転車の移り変わり</title>
+<link rel="stylesheet" href="fonts_jp/jp.css">
+<style>
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1123px;height:794px;font-family:"Klee One","Zen Kaku Gothic New",serif;color:#111;background:#fff}
+.page{width:1123px;height:794px;padding:26px 34px 20px;display:flex;flex-direction:column;gap:14px;justify-content:space-evenly}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #111;padding-bottom:6px}
+h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:26px;font-weight:700}
+h1 small{font-family:"Klee One",serif;font-size:14px;color:#444;font-weight:400;margin-left:10px}
+.name{font-size:14px;color:#444}.name span{display:inline-block;width:160px;border-bottom:1px solid #777;margin-left:6px}
+h2{font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px;font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch}
+.card{border:1.2px solid #222;padding:8px 12px;display:flex;flex-direction:column;gap:4px}
+.yr{font-family:"Zen Kaku Gothic New",sans-serif;font-size:17px;font-weight:700}
+.yr b{display:inline-block;border:1.5px solid #111;padding:0 8px;margin-right:6px}
+.nm{font-size:13px;color:#444}
+svg{display:block;margin:6px auto;width:100%;max-width:300px;height:auto}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:30px;font-family:"Zen Kaku Gothic New",sans-serif}
+p,li{font-size:15px;line-height:1.55}
+ul{padding-left:1.1em}
+.k{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:14px;color:#333;border-left:3px solid #999;padding-left:8px;line-height:1.45}
+.ng{color:#c0392b;font-weight:600}
+.bottom{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+.box{border:1.2px solid #222;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #444;padding:4px 8px;text-align:center;line-height:1.4}
+th{background:#eee;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700}
+.tl{display:flex;align-items:stretch;gap:6px}
+.tl div.s{flex:1;border:1px solid #444;padding:6px 9px;font-size:14.5px;line-height:1.5}
+.tl div.s b{font-family:"Zen Kaku Gothic New",sans-serif;display:block;font-size:15px}
+.tl .a{display:flex;align-items:center;font-size:18px}
+footer{font-size:11px;color:#555;text-align:right}
+</style></head><body><div class="page">
+<header><h1>自転車はこう変わってきた<small>大問6の英文より</small></h1><div class="name">名前<span></span></div></header>
+
+<div class="row">
+<div class="card"><div class="yr"><b>約1820年</b>最初の自転車</div>
+<svg width="230" height="120" viewBox="0 0 230 120" aria-label="同じ大きさの車輪が2つあり、ペダルがない自転車">
+<g fill="none" stroke="#111" stroke-width="3"><circle cx="55" cy="82" r="32"/><circle cx="175" cy="82" r="32"/>
+<path d="M55 82 L75 48 L165 48 L175 82"/><path d="M75 48 L70 30 M60 28 L82 28"/><path d="M120 48 L120 40"/></g>
+<rect x="104" y="34" width="34" height="7" rx="3" fill="#111"/>
+<g stroke="#c0392b" stroke-width="2.5" fill="none"><path d="M118 112 L96 112"/><path d="M102 106 L95 112 L102 118"/></g></svg>
+<ul><li>車輪は<span class="k">2つ</span>、曲がることはできた</li><li><span class="ng">ペダルがない</span> → 地面をけって進む</li></ul>
+<p class="en">had two wheels and could turn but had no pedals</p></div>
+<div class="arrow">→</div>
+<div class="card"><div class="yr"><b>約1880年</b>オーディナリー型</div>
+<svg width="230" height="120" viewBox="0 0 230 120" aria-label="前の車輪がとても大きく、後ろの車輪が小さい自転車">
+<g fill="none" stroke="#111" stroke-width="3"><circle cx="80" cy="62" r="54"/><circle cx="188" cy="102" r="14"/>
+<path d="M80 62 L84 10 Q150 18 188 102"/><path d="M74 14 L96 6"/><path d="M80 62 L92 72 M80 62 L68 52"/></g>
+<rect x="76" y="2" width="30" height="7" rx="3" fill="#111"/><circle cx="92" cy="72" r="3.5" fill="#111"/><circle cx="68" cy="52" r="3.5" fill="#111"/></svg>
+<ul><li><span class="k">前の車輪が後ろより大きい</span></li><li>ペダル2つは<span class="k">前の車輪</span>に付いている</li><li><span class="k">前の車輪の上</span>に座る</li><li>速いが、<span class="ng">乗るのが難しく危険</span></li></ul>
+<p class="en">The front wheel was larger than the other</p></div>
+<div class="arrow">→</div>
+<div class="card"><div class="yr"><b>そのあと</b>セーフティ型</div>
+<svg width="230" height="120" viewBox="0 0 230 120" aria-label="前後の車輪が同じ大きさで、真ん中にペダルがある今の形の自転車">
+<g fill="none" stroke="#111" stroke-width="3"><circle cx="55" cy="82" r="32"/><circle cx="175" cy="82" r="32"/>
+<path d="M55 82 L112 84 L92 42 L152 42 L175 82 L112 84"/><path d="M152 42 L158 26 M148 24 L170 24"/><path d="M92 42 L88 34"/></g>
+<rect x="74" y="28" width="30" height="7" rx="3" fill="#111"/><circle cx="112" cy="84" r="8" fill="none" stroke="#111" stroke-width="2.5"/>
+<path d="M112 84 L60 82" stroke="#777" stroke-width="2" stroke-dasharray="5 4"/></svg>
+<ul><li><span class="k">前と後ろの車輪が同じ大きさ</span></li><li>ペダルは<span class="k">前ではなく真ん中</span></li><li>今の自転車とほぼ同じ → <span class="k">より人気に</span></li></ul>
+<p class="en">The front wheel was as big as the other</p></div>
+</div>
+
+<div class="bottom">
+<div class="box"><h2>【1880年ごろの自転車と今の自転車　3つの違い】</h2>
+<table><tr><th style="width:22%"></th><th>オーディナリー型（約1880年）</th><th>今の自転車</th></tr>
+<tr><td>前の車輪</td><td>後ろより<span class="k">大きい</span></td><td>後ろと<span class="k">同じ大きさ</span></td></tr>
+<tr><td>ペダル</td><td><span class="k">前の車輪</span>に2つ</td><td>前ではない（真ん中）</td></tr>
+<tr><td>座る場所</td><td><span class="k">前の車輪の上</span></td><td>2つの車輪の間</td></tr></table>
+<p>なぜセーフティ型が人気に？ → オーディナリー型は<span class="k">乗るのが難しく危険</span>だったから</p></div>
+
+<div class="box"><h2>【日本での自転車】</h2>
+<div class="tl">
+<div class="s"><b>約1870年</b>日本に伝わる。郵便局で働く人が使った</div><span class="a">→</span>
+<div class="s"><b>約1960年</b>子ども用の小さい自転車が人気に</div><span class="a">→</span>
+<div class="s"><b>今</b>ほとんどの子どもが持っている。コンピューター付きも</div></div>
+<p>山梨の高校生：<span class="k">約50%</span>が自転車で通学（男子 約55%・女子 約45%）</p></div>
+</div>
+<footer>入試直前12回　英語4　大問6</footer>
+</div></body></html>
