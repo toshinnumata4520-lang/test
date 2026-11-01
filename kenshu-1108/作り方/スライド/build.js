@@ -196,6 +196,32 @@ pres.addSection({ title: '裏方' });
   s.addNotes('これは未来の話ではありません。印刷は話してから約1分、会議の要望は6分で画面に反映、請求の確認は399名分をAIが見て、漏れていた11名を見つけました。');
 }
 
+// 模試の準備中に、声だけで任せたこと（司令塔からの依頼）
+{
+  const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: '裏方' });
+  s.addText('模試の準備中に、声だけでAIに任せたこと', { placeholder: 'title' });
+  card(s, M, 1.35, W - 2 * M, 0.75, { fill: HEX.dark, line: false });
+  text(s, [{ text: '手は段ボール、口でAI。', options: { color: HEX.mint, bold: true } }, { text: '　段ボール約10箱の問題冊子を振り分けながら、iPhoneに話しかけるだけ。' }], { x: M + 0.4, y: 1.35, w: W - 2 * M - 0.8, h: 0.75, fontSize: 16, color: HEX.light, valign: 'middle' });
+  const lw = 7.25;
+  card(s, M, 2.3, lw, 3.95);
+  text(s, '声で頼んで済んだこと（10/31〜11/1）', { x: M + 0.3, y: 2.45, w: lw - 0.6, h: 0.4, fontSize: 15, bold: true, color: HEX.teal });
+  const done = ['座席表：校舎のフォルダから探して印刷（名前あり・なし・番号表）', '席替えくじの案内：Wordを見つけて印刷', '受験票：東進の支援システムで、部門ごとの画面を氏名順で開く', '東進の担当者からのメールの添付（机上配布資料）を開く', '自己採点表：3学年分の日付を書き換えて印刷', '小学生テストの当日運営マニュアル：1階のプリンターで両面印刷', '「7時半までいません」の貼り紙を作って印刷', '復習会の申込書：日程を書き換えて印刷', 'カレンダー：翌日の予定を追加'];
+  s.addText(done.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < done.length - 1 } })), { isTextBox: true, x: M + 0.3, y: 2.9, w: lw - 0.5, h: 3.25, fontSize: 13, color: HEX.dark, paraSpaceAfter: 3, valign: 'top' });
+  const rx = M + lw + 0.3, rw = W - M - rx;
+  card(s, rx, 2.3, rw, 3.95, { fill: HEX.tealbg, line: false });
+  text(s, 'もう一歩：申し込みの登録まで（11/1朝）', { x: rx + 0.3, y: 2.45, w: rw - 0.5, h: 0.4, fontSize: 14, bold: true, color: '155F54' });
+  const steps = ['保護者とのLINEの画面を、スクリーンショットで2枚送るだけ', 'AIが学力POSに自動でログイン（保存済みのパスワードを使い、AIは見ない）', '申込管理 → 新規登録', '写真から名前・学年・生年月日などを読み取って入力。科目と性別だけ人に確認', '学校を検索して選び、確定 → 兄弟2人分の申し込みが完了'];
+  steps.forEach((t, k) => {
+    const y = 2.95 + k * 0.64;
+    s.addShape(pres.shapes.OVAL, { x: rx + 0.3, y: y + 0.03, w: 0.34, h: 0.34, fill: { color: HEX.teal }, line: { type: 'none' } });
+    text(s, String(k + 1), { x: rx + 0.3, y: y + 0.03, w: 0.34, h: 0.34, fontSize: 11, bold: true, color: HEX.white, align: 'center', valign: 'middle' });
+    text(s, t, { x: rx + 0.75, y, w: rw - 1.0, h: 0.6, fontSize: 12, color: HEX.dark, lineSpacingMultiple: 1.15 });
+  });
+  card(s, M, 6.45, W - 2 * M, 0.7, { fill: HEX.teal, line: false });
+  text(s, '探す・開く・直す・刷る・登録する。迷うところだけ人に聞いて、あとは最後までやり切る。', { x: M + 0.4, y: 6.45, w: W - 2 * M - 0.8, h: 0.7, fontSize: 17, bold: true, color: HEX.light, valign: 'middle' });
+  s.addNotes('これは、模試の準備をしていたときの実際の話です。段ボール10箱くらいの問題冊子を開けて振り分けながら、手は止めずに、iPhoneに話しかけるだけでした。座席表を探して印刷、自己採点表の日付を直して印刷、貼り紙を作って印刷、カレンダーに予定を入れる。全部、声で頼んだだけです。さらに、保護者とのLINEの画面をスクリーンショットで送るだけで、AIが学力POSにログインして、写真から名前や学年を読み取り、兄弟2人分の申し込みを最後まで登録してくれました。迷うところ（科目と性別）だけ私に聞いて、あとは最後までやり切る。手は段ボール、口でAIです。');
+}
+
 // 13 面談管理
 pres.addSection({ title: '実物' });
 {
